@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ Sơ Chuyên Môn - Hồ Thanh Hóa</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0B5563;
+      --accent-border: #2A9D8F;
+      --bg-gradient: linear-gradient(180deg, #E3F3F1 0%, #F7FAFA 55%, #FFFFFF 100%);
+      --text-dark: #133B42;
+      --text-body: #334155;
+      --text-muted: #526570;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Be Vietnam Pro', sans-serif; scroll-behavior: smooth; }
+    body { background-color: #F7FAFA; color: var(--text-body); padding-bottom: 100px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(11, 85, 99, 0.08); }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-box { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #0B5563, #2A8C82); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+    .brand-name { font-weight: 700; font-size: 17px; color: var(--text-dark); }
+    .menu-btn { background: none; border: none; cursor: pointer; padding: 6px; color: var(--text-dark); }
+    .hero { background: var(--bg-gradient); padding: 36px 24px 30px; text-align: center; max-width: 600px; margin: 0 auto; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-dark); box-shadow: 0 4px 15px rgba(11, 85, 99, 0.07); margin-bottom: 20px; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background-color: #10B981; }
+    h1 { font-size: 30px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .subtitle { font-size: 17px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+    .area-note { font-size: 13.5px; color: var(--primary); font-weight: 600; margin-bottom: 20px; }
+    .bio-text { font-size: 15px; line-height: 1.7; color: var(--text-body); margin-bottom: 28px; padding: 0 6px; text-align: justify; }
+    .cta-group { display: flex; flex-direction: column; gap: 12px; max-width: 280px; margin: 0 auto; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 14px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .btn-primary { background-color: var(--primary); color: #FFFFFF; box-shadow: 0 8px 20px rgba(11, 85, 99, 0.2); }
+    .btn-outline { background-color: #FFFFFF; color: var(--primary); border: 1.5px solid var(--accent-border); }
+    .container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+    .card { background: #FFFFFF; border-radius: 24px; padding: 24px; margin-top: 20px; box-shadow: 0 10px 30px rgba(11, 85, 99, 0.05); border: 1px solid rgba(11, 85, 99, 0.06); }
+    .card h2 { font-size: 18px; color: var(--text-dark); margin-bottom: 14px; }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .card li { font-size: 14.5px; line-height: 1.6; padding-left: 18px; position: relative; }
+    .card li::before { content: "•"; color: var(--accent-border); font-weight: bold; position: absolute; left: 0; }
+    .highlight-box { background-color: #F0F9F8; border-left: 3.5px solid var(--accent-border); padding: 12px 14px; border-radius: 0 12px 12px 0; margin-bottom: 12px; font-size: 14.5px; line-height: 1.6; }
+    .step-item { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px dashed rgba(11, 85, 99, 0.12); font-size: 14.5px; line-height: 1.6; }
+    .step-badge { display: inline-block; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 6px; margin-right: 6px; }
+    details { padding: 10px 0; border-bottom: 1px solid rgba(11, 85, 99, 0.08); }
+    summary { font-weight: 600; font-size: 14.5px; color: var(--text-dark); cursor: pointer; }
+    details p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+    .floating-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 440px; background: #FFFFFF; padding: 10px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; z-index: 100; }
+    .float-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 16px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; }
+    .float-call { background-color: #F4F8F8; color: var(--text-dark); }
+    .float-zalo { background-color: var(--primary); color: #FFFFFF; }
+.avatar { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 0 auto 16px; display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand">
+      <div class="logo-box">HTH</div>
+      <span class="brand-name">Hồ Thanh Hóa</span>
+    </a>
+    <a href="#ho-so" class="menu-btn" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </a>
+  </header>
+  <section class="hero">
+  <img src="avatar.jpg" alt="Hồ Thanh Hóa" class="avatar">
+  <div class="badge">
+    <span class="badge-dot"></span>
+    <span>Hồ sơ giới thiệu chuyên môn</span>
+    </div>
+    <h1>Hồ Thanh Hóa</h1>
+    <div class="subtitle">Chuyên viên can thiệp sớm & Ngôn ngữ</div>
+    <div class="area-note">📍 Hỗ trợ can thiệp 1:1 tại nhà khu vực TP. Hồ Chí Minh</div>
+    <p class="bio-text">
+      Xin chào ba mẹ. Tôi là chuyên viên tâm lý và can thiệp sớm cá nhân, chuyên đồng hành hỗ trợ trẻ phát triển ngôn ngữ, giao tiếp ngay tại nhà theo khung giờ linh hoạt. Với nền tảng Tâm lý học kết hợp các phương pháp như Can thiệp giao tiếp xã hội dựa trên trò chơi, Giao tiếp tăng cường và thay thế AAC (PECS) cùng kỹ thuật Chỉnh âm và Kích âm, tôi không chỉ trực tiếp can thiệp cho con mà còn hướng dẫn ba mẹ cách tương tác cá nhân hóa để mỗi giờ ở nhà đều trở thành cơ hội giúp con tiến bộ.
+    </p>
+    <div class="cta-group">
+      <a href="https://zalo.me/0868059795" target="_blank" class="btn btn-primary">💬 Trao đổi qua Zalo</a>
+      <a href="#ho-so" class="btn btn-outline">Xem hồ sơ chuyên môn</a>
+    </div>
+  </section>
+
+  <div class="container" id="ho-so">
+    <div class="card">
+      <h2>🌱 Sứ mệnh & Tầm nhìn</h2>
+      <div class="highlight-box">
+        <strong>Sứ mệnh:</strong> Trao cho trẻ chìa khóa giao tiếp để con tự tin thể hiện nhu cầu và cảm xúc; đồng thời chuyển giao kỹ năng sư phạm thực tế để ba mẹ trở thành người đồng hành hiệu quả nhất của con mỗi ngày.
+      </div>
+      <div class="highlight-box">
+        <strong>Tầm nhìn & Nguyên tắc:</strong> Mỗi đứa trẻ đều có nhịp độ phát triển riêng. Không áp đặt rập khuôn, mọi kế hoạch can thiệp đều được thiết kế dựa trên thế mạnh, sở thích tự nhiên của trẻ và sự gắn kết ấm áp trong chính ngôi nhà của con.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📌 Lĩnh vực chuyên môn</h2>
+      <ul>
+        <li><strong>Can thiệp cá nhân 1:1:</strong> Phát triển tương tác xã hội, bắt chước, giao tiếp, nhận thức cho trẻ theo lứa tuổi phát triển.</li>
+ 	<li><strong>Hướng dẫn phụ huynh:</strong> Hỗ trợ ba mẹ các chiến lược phát triển tương tác xã hội - giao tiếp để trực tiếp tương tác với con tại nhà.</li>
+ 	<li><strong>Xây dựng hệ thống giao tiếp tăng cường và thay thế AAC (PECS):</strong> Hỗ trợ ba mẹ xây dựng phương pháp giao tiếp bằng tranh ảnh để tăng cường giao tiếp cho trẻ.</li>
+	<li><strong>Hỗ trợ ba mẹ xây dựng mục tiêu can thiệp trong hoạt động hằng ngày:</strong> Hỗ trợ ba mẹ vận dụng các chiến lược dạy học tự nhiên trong hoạt động hằng ngày tại nhà theo lịch sinh hoạt của trẻ cùng gia đình.</li>
+       <li><strong>Chỉnh âm và kích âm:</strong> Đánh giá khó khăn phát âm, từ đó xây dựng lộ trình can thiệp chỉnh âm/kích âm phù hợp cho trẻ.</li>
+       
+       
+       
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>📋 Quy trình 4 bước làm việc</h2>
+      <div class="step-item"><span class="step-badge">Bước 1</span> <strong>Trao đổi thông tin ban đầu:</strong> Lắng nghe chia sẻ của ba mẹ về tình trạng hiện tại, thói quen sinh hoạt và mong muốn của gia đình.</div>
+      <div class="step-item"><span class="step-badge">Bước 2</span> <strong>Đánh giá sàng lọc tại nhà:</strong> Quan sát tương tác tự nhiên và thực hiện bài đánh giá chuyên môn để xác định điểm mạnh, khó khăn của trẻ.</div>
+      <div class="step-item"><span class="step-badge">Bước 3</span> <strong>Xây dựng kế hoạch cá nhân (IEP):</strong> Thống nhất mục tiêu ngắn hạn theo từng tháng, thiết kế giáo án trò chơi phù hợp và xếp lịch linh hoạt.</div>
+      <div class="step-item"><span class="step-badge">Bước 4</span> <strong>Can thiệp 1:1 & Báo cáo tiến độ:</strong> Trực tiếp dạy trẻ kết hợp hướng dẫn phụ huynh cuối mỗi buổi, đánh giá lại định kỳ để điều chỉnh mục tiêu.</div>
+    </div>
+
+    <div class="card">
+      <h2>🎓 Bằng cấp & Kinh nghiệm</h2>
+      <ul>
+        <li>Tốt nghiệp chuyên ngành <strong>Tâm lý học giáo dục</strong> tại trường Đại học Sư phạm Thành phố Hồ Chí Minh.</li>
+        <li>Có <strong>4 năm kinh nghiệm</strong> làm việc trong lĩnh vực hỗ trợ giáo dục cá nhân trẻ có nhu cầu đặc biệt.</li>
+        <li>Chứng chỉ chuyên môn: <strong>Chứng nhận Giáo dục trẻ Rối loạn phổ tự kỷ</strong> cấp bởi trường Cao đẳng Sư phạm Trung ương TP.HCM.</li>
+        <li>Chứng chỉ chuyên môn: <strong>Chứng nhận Đánh giá, phân tích và can thiệp rối loạn âm lời nói trẻ em</strong>.</li>
+        <li>Chứng chỉ chuyên môn: <strong>Chứng nhận Kích âm và vận động miệng tạo lời nói trẻ em</strong>.</li>
+      </ul>
+
+      <div style="margin-top: 18px; text-align: center;">
+        <a href="https://drive.google.com/drive/folders/1J1WJXY3XH29i0MU0zNJ-XOX5BSj5tsdd?usp=sharing" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: #EBF6F5; color: #0B5563; border: 1.5px solid #2A9D8F; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; width: 100%;">
+          📂 Xem bản sao bằng cấp & chứng chỉ
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>❓ Câu hỏi thường gặp (FAQ)</h2>
+      <details>
+        <summary>1. Một buổi can thiệp tại nhà kéo dài bao lâu?</summary>
+        <p>Thông thường mỗi buổi kéo dài 60 phút (50 phút tương tác trực tiếp với trẻ và 10 phút trao đổi, hướng dẫn ba mẹ cách luyện tập thêm). Tần suất khuyến nghị từ 2–5 buổi/tuần tùy mức độ của con.</p>
+      </details>
+      <details>
+        <summary>2. Dùng tranh ảnh PECS có làm con lười nói hơn không?</summary>
+        <p>Hoàn toàn không. PECS giúp trẻ hiểu được ý nghĩa của giao tiếp, giảm cáu gắt do không diễn đạt được ý muốn và tạo bước đệm kích thích lời nói tự nhiên xuất hiện.</p>
+      </details>
+      <details>
+        <summary>3. Ba mẹ có cần ngồi học cùng con trong giờ can thiệp không?</summary>
+        <p> Nếu ba mẹ chọn chương trình can thiệp sớm, ba mẹ sẽ được hướng dẫn cách tương tác và dạy học cho con dưới sự giám sát của chuyên viên. Nếu chọn hình thức can thiệp 1:1, giáo viên sẽ trực tiếp can thiệp và báo cáo kết quả sau mỗi buổi học.</p>
+      </details>
+      <details>
+        <summary>4. Bao lâu thì gia đình nhận thấy sự tiến bộ của con?</summary>
+        <p>Mỗi trẻ có tốc độ tiếp nhận khác nhau, thông thường sau khoảng 1 đến 2 tháng can thiệp đều đặn kết hợp sự phối hợp của gia đình, ba mẹ sẽ thấy con cải thiện rõ về tương tác, chú ý, bắt chước, vui chơi, nhận thức và ngôn ngữ.</p>
+      </details>
+    </div>
+  </div>
+<!-- Khung đăng ký tư vấn đồng bộ giao diện -->
+<div class="tu-van-wrapper">
+  <div class="tu-van-box">
+    <div class="tu-van-header">
+      <h3>📋 Đăng ký tư vấn chuyên môn cho trẻ</h3>
+      <p>Phụ huynh vui lòng để lại thông tin, chuyên viên sẽ liên hệ hỗ trợ trong thời gian sớm nhất.</p>
+    </div>
+    
+    <form id="tuVanForm" class="tu-van-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="parent-name">Họ và tên phụ huynh *</label>
+          <input type="text" id="parent-name" name="parent_name" placeholder="Nhập họ tên phụ huynh" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Số điện thoại / Zalo *</label>
+          <input type="tel" id="phone" name="phone" placeholder="Nhập số điện thoại liên hệ" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="child-name">Họ và tên trẻ *</label>
+          <input type="text" id="child-name" name="child_name" placeholder="Nhập họ tên của trẻ" required>
+        </div>
+
+        <div class="form-group">
+          <label for="child-dob">Ngày/tháng/năm sinh của trẻ</label>
+          <input type="date" id="child-dob" name="child_dob">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="note">Vấn đề cần tư vấn</label>
+        <textarea id="note" name="note" rows="3" placeholder="Mô tả ngắn gọn tình trạng phát âm, ngôn ngữ của trẻ..."></textarea>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-submit">Gửi thông tin tư vấn</button>
+      <p id="formMessage" style="margin-top: 14px; font-weight: 600; text-align: center; display: none;"></p>
+    </form>
+  </div>
+</div>
+
+<!-- CSS đồng bộ phong cách thẻ trắng & xanh cổ vịt -->
+<style>
+  .tu-van-wrapper {
+    padding: 0 16px;
+    margin: 32px auto 80px auto; /* Khoảng cách dưới 80px để không bị thanh Gọi ngay/Zalo che mất */
+  }
+  .tu-van-box {
+    max-width: 680px;
+    margin: 0 auto; /* Căn giữa màn hình */
+    padding: 28px 32px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #eef2f3;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+  .tu-van-header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .tu-van-header h3 {
+    margin: 0 0 8px 0;
+    color: #135d66;
+    font-size: 21px;
+    font-weight: 700;
+  }
+  .tu-van-header p {
+    font-size: 14px;
+    color: #5f6c72;
+    margin: 0;
+  }
+  .form-row {
+    display: flex;
+    gap: 16px;
+  }
+  .form-row .form-group {
+    flex: 1;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #2c3e50;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d5dfe2;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fafcfc;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #135d66;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(19, 93, 102, 0.12);
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 13px;
+    background-color: #135d66;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px; /* Bo tròn giống nút Zalo phía dưới */
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 4px;
+  }
+  .btn-submit:hover {
+    background-color: #0d454c;
+  }
+  .btn-submit:disabled {
+    background-color: #8ab3b8;
+    cursor: not-allowed;
+  }
+
+  /* Tự động xếp dọc lại trên màn hình điện thoại */
+  @media (max-width: 600px) {
+    .tu-van-box {
+      padding: 22px 18px;
+    }
+    .form-row {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+</style>
+
+<!-- JavaScript gửi dữ liệu về Google Sheets -->
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbxq6OM3BWaFILYnZailh64q1axiX4dUbXzhO6fQ6g1U6UlIHY-DF0LPCqjCZm5oAKsC/exec';
+  const form = document.getElementById('tuVanForm');
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('formMessage');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.innerText = 'Đang gửi thông tin...';
+
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        msg.style.display = 'block';
+        msg.style.color = '#135d66';
+        msg.innerText = '✅ Cảm ơn phụ huynh! Chúng tôi đã nhận được thông tin và sẽ liên hệ sớm nhất.';
+        form.reset();
+        btn.disabled = false;
+        btn.innerText = 'Gửi thông tin tư vấn';
+      })
+      .catch(error => {
+        msg.style.display = 'block';
+        msg.style.color = '#dc3545';
+        msg.innerText = '❌ Có lỗi xảy ra, vui lòng thử lại hoặc bấm nút Zalo/Gọi ngay bên dưới.';
+        btn.disabled = false;
+        btn.innerText = 'Gửi thông tin tư vấn';
+      });
+  });
+</script>
+  </div>
+</body>
+</html>
